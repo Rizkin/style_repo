@@ -17,6 +17,15 @@ Select the route from the user's requested output. Open the listed references fo
 | Verify or debug a built plate | [Rule set](references/blueprint-rules-v1.0.md) sections 16 and 17, plus [QA script](scripts/qa_plate.py) | QA verdict, fix list, re-render |
 | See the system applied end to end | [Specimen](scripts/specimen.py) | The worked reference plate in both themes |
 
+## Phone readability for PDF and Markdown
+
+Every PDF and Markdown deliverable must be readable on a phone in portrait orientation. Before delivery, preview the final file at a viewport width of 360 CSS pixels. Use fit-to-width for PDF and the intended Markdown renderer at its default text size. Read the densest page or section, including chart labels, units, captions, footnotes and source links. The reader must be able to follow the argument and read those details without pinch-zooming, rotating the device or scrolling sideways.
+
+- **PDF:** Use a narrow, single-column page for prose. Size text for its apparent size on the phone, regardless of the PDF's nominal point size. Split wide tables and dense plates across portrait pages, repeat the relevant headings and units, and preserve the reading order. A zoomable overview may accompany phone-readable detail pages in the same PDF.
+- **Markdown:** Use short paragraphs, descriptive headings and meaningful link text. Replace wide tables with stacked records or smaller tables. Wrap long code or examples where syntax permits. Give each wide diagram a readable text equivalent beside it.
+
+If the preview fails, reflow or split the content and repeat the check. Phone readability takes precedence over preferred canvas size and density.
+
 ## Operating procedure
 
 1. **Intake.** Fill the twelve-dimension Context Sheet (rule set section 2) from the brief; default anything the brief leaves silent.

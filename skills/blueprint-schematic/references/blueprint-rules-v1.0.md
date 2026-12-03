@@ -597,6 +597,10 @@ Verified, zero-cost, everything vector:
 2. **Read (62 dpi)**: every label legible at arm's length; connector classes distinguishable; roles consistent.
 3. **Detail (150 dpi)**: strokes crisp; text on its cap positions; tints and brights correct; no sub-pixel gaps at elbows.
 
+### Phone acceptance check
+
+Apply the phone-readability gate in the skill entry point to every delivered PDF or Markdown report. The three zoom checks above also apply to individual plates. When a full-size overview requires zoom, include portrait detail pages that carry all its information at phone width.
+
 ### 17.3 Fix policy
 
 Max three fix cycles. Cycle = find → fix → re-render → re-QA. After three failing cycles: split the plate or cut content; do not iterate style at the margin. PASS in both themes when D3 = `twins`.

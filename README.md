@@ -1,5 +1,14 @@
 This repository holds reusable Agent Skills: StyleGenome for prose style, Blueprint Schematic for schematic infographics.
 
+## Phone readability for PDF and Markdown
+
+Every PDF and Markdown deliverable must be readable on a phone in portrait orientation. Before delivery, preview the final file at a viewport width of 360 CSS pixels. Use fit-to-width for PDF and the intended Markdown renderer at its default text size. Read the densest page or section, including chart labels, units, captions, footnotes and source links. The reader must be able to follow the argument and read those details without pinch-zooming, rotating the device or scrolling sideways.
+
+- **PDF:** Use a narrow, single-column page for prose. Size text for its apparent size on the phone, regardless of the PDF's nominal point size. Split wide tables and dense plates across portrait pages, repeat the relevant headings and units, and preserve the reading order. A zoomable overview may accompany phone-readable detail pages in the same PDF.
+- **Markdown:** Use short paragraphs, descriptive headings and meaningful link text. Replace wide tables with stacked records or smaller tables. Wrap long code or examples where syntax permits. Give each wide diagram a readable text equivalent beside it.
+
+If the preview fails, reflow or split the content and repeat the check. Phone readability takes precedence over preferred canvas size and density.
+
 # StyleGenome
 
 StyleGenome is an Agent Skill for applying the Intellectual Rogue 2.3 writing profile and turning source material into reusable writing instructions. It can draft, revise, extract an evidence-linked fingerprint, validate fingerprint JSON, or compile prompts from an existing fingerprint.
