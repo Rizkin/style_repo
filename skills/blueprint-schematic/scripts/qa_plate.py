@@ -42,7 +42,7 @@ def check_pdf(path, out):
     if raster:
         print("FAIL raster images embedded:", len(raster))
         ok = False
-    if len(txt.strip()) < 200:
+    if len(txt.replace("\f", "").split()) < 8:  # text-as-paths yields ~nothing; a legal plate has words
         print("FAIL text is not extractable")
         ok = False
     try:
