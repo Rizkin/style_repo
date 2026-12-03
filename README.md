@@ -42,6 +42,8 @@ Start with the [pipeline](skills/stylegenome/references/pipeline/workflow.md) fo
 
 Invoke Intellectual Rogue 2.3 when you want its specific voice. Install Blueprint Schematic too when you want that format and its QA.
 
+The final editor asks what a passage costs the reader before requesting a change. For example, revise “Pilot users finished faster” to “On their second attempt, pilot users finished faster” when that is the scope of the evidence. Keep “Check the pump. Check the valve.” in a runbook if the repeated verb makes the sequence easier to scan. [Editorial rubric](skills/stylegenome/references/pipeline/editorial-review.md) · [Source notes](skills/stylegenome/references/pipeline/editorial-sources.md)
+
 ## Validate a fingerprint locally
 
 Install Python's JSON Schema validator and run the following from the repository root.
