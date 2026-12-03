@@ -33,6 +33,15 @@ $stylegenome Check this fingerprint JSON against the v1.0 schema.
 
 For another assistant, give it access to the entire [skill directory](skills/stylegenome) and ask it to start at `SKILL.md`. If the assistant accepts only pasted text, supply the entry point and the reference for the route you want.
 
+## Editorial pipeline
+
+Start with the [pipeline](skills/stylegenome/references/pipeline/workflow.md) for writing and revision. It opens only the prompts needed by the brief. Each specialist works from the same brief and the current draft.
+
+- **Short email from supplied notes.** Intake, prose writer, cross-check, and final editor. The notes supply the facts. The draft goes straight back to the writer if review finds a wording or scope issue.
+- **Sourced report with a chart.** Intake identifies evidence gaps. Research supplies claims and sources, the writer drafts, cross-check verifies the claims, and visual review compares the chart with the text and checks the render. Final editing reviews the prose. A change to a claim goes back through cross-check, and a change that can affect layout gets a new render and visual check.
+
+Invoke Intellectual Rogue 2.3 when you want its specific voice. Install Blueprint Schematic too when you want that format and its QA.
+
 ## Validate a fingerprint locally
 
 Install Python's JSON Schema validator and run the following from the repository root.
