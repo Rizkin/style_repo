@@ -4,9 +4,9 @@ Open only the section needed for the draft. Use the pipeline's existing revision
 
 ## Structure
 
-For substantial writing or a passage that is hard to follow, reverse-outline the draft. Describe each paragraph's contribution in one short phrase. Combine or cut paragraphs that do the same work. If a conclusion skips a premise, restore the evidence or narrow the conclusion. Keep a callback when its second use adds a consequence or changes the reader's understanding.
+For substantial writing or a passage that is hard to follow, reverse-outline the draft. Describe each paragraph's contribution in one short phrase. Cut repeated wording. Before combining research passages, locate each actor, position, dispute, mechanism, condition, horizon and consequence in the proposed wording. Two accounts can lead to the same price change through different bargains. Keep both chains traceable to their sources. Restore a skipped premise or mark the uncertainty, preserving the original position. Only explicit human direction can remove a distinct position from the analysis. Keep a callback when its second use adds a consequence or changes the reader's understanding.
 
-For a table or chart, state the pattern and its meaningful magnitude, then point to the display. Repeat individual values in prose when the decision depends on them. Reuse the evidence ledger to mark material claims as supported, needing evidence, or needing new work. Send missing measurements to research.
+For a table or chart, state the pattern and its meaningful magnitude, then point to the display. Repeat individual values in prose when the decision depends on them. Use the evidence ledger to distinguish source coverage and level of support. A well-documented allegation may have little corroboration. Send missing measurements to research.
 
 ## Prose patterns
 

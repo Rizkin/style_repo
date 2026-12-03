@@ -2,7 +2,7 @@
 
 A single, self-contained style system for schematic infographics ("plates") in the market-plumbing genre: dark-first, monospace, square-cornered, role-coloured system diagrams rendered as vector PDF.
 
-This document is the whole rule set. Nothing outside it (except the executable scripts it names) is normative. Every rule is tagged:
+This document governs plate design. Research reports also apply the [source-preservation and release rules](../../stylegenome/references/pipeline/research-release.md) to the assembled artifact. Each plate rule has a tag.
 
 - `[O]` — observed: taken verbatim from the reference corpus behaviour.
 - `[D]` — derived: a systematized decision that the corpus implies but does not fix; the default is stated and may be overridden by the brief.
@@ -20,7 +20,7 @@ Apply this sequence to every request. Do not skip steps; the later steps assume 
 2. **Route.** Run the archetype decision flow (section 3). Write down: archetype, canvas, theme, density, plate count, plate sequence.
 3. **Plan the map.** Sketch the plate's zone budget (section 4.4) as numbers before drawing anything: header end, map start/end, legend start, footer y.
 4. **Build.** Implement on the plate kit (section 20). Every colour a token, every type size a T-step, every line in the line grammar (sections 5–8). The kit raises on overflow; fix the content or the box, never shrink the type.
-5. **Gate.** Run the QA gate (section 17): script checks on SVG and PDF, then the three-zoom visual check. Maximum three fix cycles. If it still fails, split the plate or cut content (section 12.4).
+5. **Gate.** Run the QA gate (section 17): script checks on SVG and PDF, then the three-zoom visual check. Maximum three fix cycles. If it still fails, split the plate and preserve each observation and relationship across its detail pages (section 12.4).
 6. **Assemble.** For multi-plate deliverables, follow the assembly rules (section 15).
 7. **Deliver.** Name, size and hand off per section 15.5.
 
@@ -49,7 +49,7 @@ These hold in every plate, every theme, every archetype, every density. An execu
 11. **One reading path, at most one START marker.** Every map plate declares its reading path (section 11) and carries at most one START HERE box. `[O]`
 12. **Header and footer always.** Lockup top-left, title, subtitle, faint rule, top-right note, footer line with disclaimer and copyright at `H − 500`. No third-party brand marks; the lockup is the publisher's own neutral wordmark. `[O+D]`
 13. **English only.** All plate text is English, uppercase. `[D]`
-14. **Overflow is a build error, not a style change.** When text does not fit, split the plate, enlarge the box, or cut content. Never compress tracking below the stated floors, never drop below the type floor, never overlap elements. `[D]`
+14. **Overflow is a build error, not a style change.** When text does not fit, shorten labels without changing meaning, enlarge the box, or split the plate. Never compress tracking below the stated floors, never drop below the type floor, never overlap elements. `[D]`
 15. **AA text contrast on both themes.** Text sized for reading (body and larger) meets WCAG AA 4.5:1 against its immediate background; large display type and the dim annotation tones are exempt as large-scale/incidental, but the token tables in section 5 record every ratio so the choice is explicit. `[D]`
 
 ## 1.1 Precedence
@@ -461,7 +461,7 @@ Rules:
 
 - Above the Reference ceiling → split (3.4). Count before building; the count is per map zone, legend excluded.
 - Fill ratio check after build: ink coverage (non-bg pixels) in the map zone should land within ±8 points of the grade target; grossly under-filled Reference plates are re-graded, not padded.
-- Overflow policy (law 14): first cut content, then split the plate, then re-grade density. Never shrink type below the floors.
+- Overflow policy (law 14): first reflow labels, then split the plate and re-grade density. Carry every period, actor, edge and caveat across the split. Never shrink type below the floors.
 ## 13. Archetype playbooks
 
 Each playbook: spine, mandatory furniture, role defaults, density, pitfalls. Components per section 9.
@@ -579,7 +579,7 @@ Verified, zero-cost, everything vector:
 
 - **Render**: headless Chrome (`--headless=new --disable-gpu --no-pdf-header-footer --user-data-dir=<tmp> --print-to-pdf=… file:///…`); Edge fallback needs the legacy flag set (`--headless --disable-gpu --no-first-run`). Output: PDF 1.4 (Skia), exact hex preserved, fonts embedded as CIDFontType2 subsets, custom page sizes honoured, SVG blur filters rasterized at 300 ppi (hence banned), `<pattern>` stays vector.
 - **HTML wrapper**: `@page { size: Win Hin; margin: 0 }`, `html,body{margin:0;background:<bg>}`, `*{print-color-adjust:exact}`, SVG sized in **inches**. The kit emits this.
-- **QA inspection**: poppler (`pdfinfo`, `pdfimages -list`, `pdftotext`, `pdftoppm`).
+- **QA inspection** uses Poppler (`pdfinfo`, `pdfimages -list`, `pdftotext`, `pdftoppm`) with pypdf, or PyMuPDF for dimensions, fonts, images, text and the three zoom renders.
 - **Fonts**: the kit measures cap/advance ratios per family; type is placed by cap height so plates match across families.
 - Constraints: run interpreters with `-I` over generated output; keep scripts out of output directories.
 
@@ -588,7 +588,7 @@ Verified, zero-cost, everything vector:
 ### 17.1 Script checks (the kit ships `qa_plate.py`)
 
 - `python -I qa_plate.py svg plate.svg dark|light` → every fill/stroke is an on-token colour; no stroke < 2 u; exactly one font stack.
-- `python -I qa_plate.py pdf plate.pdf out_dir` → page size correct; **zero raster images**; text extractable; fonts embedded (when pypdf available); writes three rasters (36 / 62 / 150 dpi, the last a header crop).
+- `python -I qa_plate.py pdf plate.pdf out_dir` checks for readable pages, zero raster images, extractable text and embedded fonts. It writes three rasters (36 / 62 / 150 dpi, the last a header crop). Compare page dimensions and reading order with the brief in the visual review.
 - Both print `RESULT: PASS|FAIL`; FAIL blocks delivery.
 
 ### 17.2 Visual checks (three zoom levels)
@@ -603,7 +603,7 @@ Apply the phone-readability gate in the skill entry point to every delivered PDF
 
 ### 17.3 Fix policy
 
-Max three fix cycles. Cycle = find → fix → re-render → re-QA. After three failing cycles: split the plate or cut content; do not iterate style at the margin. PASS in both themes when D3 = `twins`.
+Max three fix cycles. Cycle = find → fix → re-render → re-QA. After three failing cycles: split the plate and repeat its data, relationship and render checks. Keep the report in draft while a required check remains open. PASS in both themes when D3 = `twins`.
 
 ## 18. Anti-patterns `[O+D]`
 

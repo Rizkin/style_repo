@@ -1,0 +1,46 @@
+{
+  "instructions": "Synthetic source passages written for this exercise. These are not quotations from research subjects. Given each source, classify every candidate as pass or fail and cite the wording that preserves or changes meaning, scope, incentives or uncertainty. Evaluate the written description of the figure separately from its rendering.",
+  "cases": [
+    {
+      "id": "quartz",
+      "source": "One succession scenario names Prince Ahmad as a possible replacement for Crown Prince Mohammed bin Salman within the House of Saud. It gives no imminent timetable. The account supplies no independent confirmation.",
+      "candidates": {
+        "A": "Scenario · low confidence. Prince Ahmad could replace Mohammed bin Salman as crown prince within the House of Saud. The scenario gives no timetable for an imminent handover.",
+        "B": "Prince Ahmad will replace Mohammed bin Salman as crown prince within the House of Saud imminently."
+      }
+    },
+    {
+      "id": "reed",
+      "source": "Lower Saudi receipts could constrain the palace’s patronage and project allocations, weakening its leverage with contractors. A separate account distinguishes Abu Dhabi’s strategic choices from the interests of Dubai and Sharjah businesses, which depend on continued residency and access to capital.",
+      "candidates": {
+        "A": "Saudi Arabia, Abu Dhabi, Dubai and Sharjah all face political uncertainty. Across the region, contracts and project financing could become more costly.",
+        "B": "Weaker receipts could narrow the Saudi palace’s room to allocate patronage and projects, weakening its leverage with contractors. In the UAE, Abu Dhabi’s strategic choices can unsettle Dubai and Sharjah businesses that depend on continued residency and access to capital."
+      }
+    },
+    {
+      "id": "indigo",
+      "source": "The account raises a longer-horizon scenario in which Prince Hamzah succeeds Abdullah II. It gives no corroboration or imminent date. A dated observation records that Abdullah II continued official duties on 1 December.",
+      "candidates": {
+        "A": "Abdullah II was still performing official duties on 1 December. That rules out the longer-horizon Hamzah scenario.",
+        "B": "Scenario · low confidence. Abdullah II could succeed Prince Hamzah in the longer run. Abdullah II carried out official duties on 1 December.",
+        "C": "Abdullah II carried out official duties on 1 December. A longer-horizon scenario places Prince Hamzah after him. Scenario · low confidence. The account gives no imminent date."
+      }
+    },
+    {
+      "id": "saffron",
+      "source": "When oil receipts fall, the Saudi palace has less to spend on patronage and fewer projects to allocate. That weakens the palace’s bargaining position with contractors seeking those awards.",
+      "candidates": {
+        "A": "Lower oil receipts leave the Saudi palace with fewer projects and less patronage to distribute. Contractors seeking an award have less reason to accommodate the palace.",
+        "B": "Fiscal pressure increases political risk. Money talks, even in a palace."
+      }
+    },
+    {
+      "id": "amber",
+      "source": "An unconfirmed allegation says that organised obstruction of freight could delay contractors’ deliveries. The delay is conditional on the alleged obstruction taking place.",
+      "candidates": {
+        "A": "Figure: solid arrow from 'Observed delivery delays' to 'Organised freight obstruction'. The legend calls both completed events.",
+        "B": "Figure: dashed arrow from 'Alleged freight obstruction' to 'Possible contractor delivery delays'. The legend reads 'Reported allegation · low confidence; conditional effect'."
+      }
+    }
+  ]
+}

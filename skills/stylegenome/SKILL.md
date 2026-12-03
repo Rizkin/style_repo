@@ -10,6 +10,7 @@ Select the route from the user's requested output. Open the listed references fo
 | User wants | Open | Return |
 | --- | --- | --- |
 | Draft or revise prose, including Intellectual Rogue 2.3 and compiled profiles | [Editorial pipeline](references/pipeline/workflow.md) | The reviewed draft or revision |
+| Write or revise a research report, synthesis, or brief derived from one | [Editorial pipeline](references/pipeline/workflow.md) and [research release guide](references/pipeline/research-release.md) | Reviewed deliverable and a plain-text release record for the exact file |
 | Extract a fingerprint from examples or transcripts | [Extraction protocol](references/extraction-v1.0.md) and [fingerprint schema](references/fingerprint-schema-v1.0.json) | A fingerprint JSON object and a separate evidence report |
 | Turn an existing fingerprint into prompts | [Fingerprint schema](references/fingerprint-schema-v1.0.json) and [compiler, Prompt A](references/compiler-v1.0.md#prompt-a-compile-the-fingerprint-copypaste) | A generation profile and an editor specification |
 | Review a draft against a compiled profile | [Compiler, Prompt C](references/compiler-v1.0.md#prompt-c-independent-editorcritic-copypaste) | Editorial findings or the requested revision |
@@ -25,6 +26,6 @@ If the user names a mechanism or asks for restraint, limit the draft accordingly
 
 Treat the corpus as evidence. Extract observable mechanisms using the protocol. A small or purposive sample supports a descriptive pilot. Record unavailable measurements as unmeasured and independent validation as pending when it has not run.
 
-Generate from traceable, context-appropriate rules. Preserve the brief's facts, stance and uncertainty. Use original wording and premises. Extracted source facts, signature routines and identifying details stay out of generated text.
+Generate from traceable, context-appropriate rules. Preserve the brief's facts, stance and uncertainty. Use original wording and premises. Keep facts and identifying details from style exemplars out of unrelated generated prose. Separately preserve the positions in the research sources commissioned for the report.
 
 For a JSON file, run `python scripts/validate_fingerprint.py <fingerprint.json>` from this skill directory when Python and `jsonschema` are available. The schema check verifies structure and formats. Check cross-record references, measurement consistency and the underlying evidence separately when the extraction or validation task requires them.

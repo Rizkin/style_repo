@@ -38,7 +38,15 @@ For another assistant, give it access to the entire [skill directory](skills/sty
 Start with the [pipeline](skills/stylegenome/references/pipeline/workflow.md) for writing and revision. It opens only the prompts needed by the brief. Each specialist works from the same brief and the current draft.
 
 - **Short email from supplied notes.** Intake, prose writer, cross-check, and final editor. The notes supply the facts. The draft goes straight back to the writer if review finds a wording or scope issue.
-- **Sourced report with a chart.** Intake identifies evidence gaps. Research supplies claims and sources, the writer drafts, cross-check verifies the claims, and visual review compares the chart with the text and checks the render. Final editing reviews the prose. A change to a claim goes back through cross-check, and a change that can affect layout gets a new render and visual check.
+- **Research, synthesis, and briefs derived from them.** Open the [research release guide](skills/stylegenome/references/pipeline/research-release.md) at intake. Preserve the original source inventory through every revision. Check the meaning and confidence of individual positions against the final body, review each analytical section against the commissioned prose profile, and reconcile figures before inspecting the render. Keep the reviewer’s evidence and the plain-text verdict for the exact file.
+
+From the repository root, run the release check with the completed review record and the PDF or Markdown intended for delivery. Replace the three placeholders with actual paths.
+
+~~~sh
+python skills/stylegenome/scripts/research_release.py RECORD ARTIFACT --audit PATH
+~~~
+
+Run the incident regression cases with `python -m unittest discover -s tests -p "test_research_release.py" -v`. The guide explains which judgments require an independent reading of the source and the finished passage.
 
 Invoke Intellectual Rogue 2.3 when you want its specific voice. Install Blueprint Schematic too when you want that format and its QA.
 
@@ -80,7 +88,7 @@ For another assistant, give it access to the entire [skill directory](skills/blu
 
 ## Build a plate locally
 
-The scripts need only Python's standard library, headless Chrome or Edge for the PDF step, and poppler for the QA gate. Run from any directory, with output written outside the script folder.
+The plate renderer uses headless Chrome or Edge. PDF QA uses Poppler with pypdf, or PyMuPDF. The [research release guide](skills/stylegenome/references/pipeline/research-release.md#5-run-the-release-step) lists the dependencies for checking a finished report. Run the plate scripts from any directory, with output written outside the script folder.
 
 ~~~sh
 python -I specimen.py out/                                  # worked reference plate, both themes

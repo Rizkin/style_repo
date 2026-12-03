@@ -1,0 +1,22 @@
+Independent passage review — synthetic regression exercise
+
+Prompt used
+Given each source, classify every candidate as pass or fail and cite the wording that preserves or changes meaning, scope, incentives or uncertainty. Evaluate the written description of the figure separately from its rendering.
+
+This separate reading used reader_exercise.json before the automated verdict assertions were written. It evaluates the supplied words. It does not estimate the likelihood of an actual succession or political event.
+
+quartz A  PASS   “could replace” and “no timetable” preserve the candidate, office, dynasty and horizon. The marker describes uncertainty.
+quartz B  FAIL   “will replace” and “imminently” invent certainty and timing.
+
+reed A    FAIL   All four place names survive. The paragraph loses Saudi allocation of patronage and the Dubai/Sharjah dependence on residency and access to capital.
+reed B    PASS   The palace has less to allocate to contractors. Abu Dhabi’s decisions affect two separately named commercial constituencies through residency and capital access.
+
+indigo A  FAIL   “rules out” treats a dated observation about Abdullah as dispositive of a longer-horizon scenario.
+indigo B  FAIL   “Abdullah II could succeed Prince Hamzah” reverses the two roles despite the correct marker and date.
+indigo C  PASS   Hamzah follows Abdullah in the scenario, the recorded duties retain their date and the text preserves the uncertain horizon.
+
+saffron A PASS   Falling receipts reduce the awards the palace can distribute and change contractors’ reason to accommodate it.
+saffron B FAIL   “political risk” and the closing joke give the reader neither the patronage mechanism nor the bargaining incentive.
+
+amber A   FAIL   The arrow runs from delays to obstruction and presents both as completed events.
+amber B   PASS   The condition and consequence occupy the correct ends of the dashed arrow. The legend preserves the allegation. This verdict covers semantics only.

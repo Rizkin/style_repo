@@ -31,11 +31,11 @@ If the preview fails, reflow or split the content and repeat the check. Phone re
 1. **Intake.** Fill the twelve-dimension Context Sheet (rule set section 2) from the brief; default anything the brief leaves silent.
 2. **Route.** Run the archetype decision flow (section 3) and pick the canvas, theme and density. Dark is the default theme; invert with the inversion rules only on request or medium requirement.
 3. **Build.** Write a build script on `plate_kit.py` (section 20 documents the API). Keep every colour a theme token, every type size a T-step, every line in the line grammar. The build-time guards raise on text overflow; fix content, never shrink type.
-4. **Gate.** Run `qa_plate.py` on the SVG and the PDF, then the three-zoom visual check (section 17). Maximum three fix cycles; if it still fails, split the plate or cut content instead of compressing.
+4. **Gate.** Run `qa_plate.py` on the SVG and the PDF, then the three-zoom visual check (section 17). Maximum three fix cycles; if it still fails, enlarge or split the plate and carry every series, actor, condition and relationship into the portrait details. For research reports, record the analytical and rendering checks in the [research release record](../stylegenome/references/pipeline/research-release.md).
 5. **Assemble.** For reports, follow the assembly rules (section 15): overview plate first, detail and scenario plates after, twins only when asked.
 
 ## Non-negotiables
 
 Monospace uppercase type only, one font per plate. Square corners, no fills except role tints and panels. No icons, no illustrations, no decorative colour. Dotted lines carry information and status; solid lines carry money, documents and obligations. Red is prohibition, loss and cancellation; green is allowed, settled and inflow. Hue is never the only carrier of meaning. No SVG filters, no raster images, everything vector. Every plate carries a header, a reading path with at most one START marker, a legend when any symbol or hue is overloaded, and a footer.
 
-The scripts need only the standard library plus headless Chrome or Edge for PDF and poppler for QA. Run any script that reads generated output with `python -I`.
+Rendering uses headless Chrome or Edge. PDF QA uses Poppler and pypdf, or PyMuPDF. Run the standalone checker with `python -I` in a prepared environment. The research release runner uses `-E -P` so the checker can also load user-installed dependencies while ignoring Python environment variables and the working directory.
