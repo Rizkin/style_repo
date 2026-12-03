@@ -1,3 +1,5 @@
+This repository holds reusable Agent Skills: StyleGenome for prose style, Blueprint Schematic for schematic infographics.
+
 # StyleGenome
 
 StyleGenome is an Agent Skill for applying the Intellectual Rogue 2.3 writing profile and turning source material into reusable writing instructions. It can draft, revise, extract an evidence-linked fingerprint, validate fingerprint JSON, or compile prompts from an existing fingerprint.
@@ -33,7 +35,44 @@ python skills/stylegenome/scripts/validate_fingerprint.py path/to/fingerprint.js
 
 The command checks v1.0 schema conformance and exits nonzero for invalid files. Evidence quality, semantic consistency and independent validation require separate review.
 
+# Blueprint Schematic
+
+Blueprint Schematic is an Agent Skill for building schematic infographics ("plates") and multi-plate vector PDF reports in a dark-first, monospace, single-scale style system. It fills a twelve-dimension Context Sheet from the brief, routes the content to one of thirteen archetypes, builds the plate on a Python kit, prints it to PDF, and gates the result through a QA script.
+
+## Use in Codex
+
+Ask Codex to install the skill with this prompt.
+
+~~~text
+Use $skill-installer to install skills/blueprint-schematic from Rizkin/style_repo on GitHub.
+~~~
+
+Invoke `$blueprint-schematic` and name the task. The [skill entry point](skills/blueprint-schematic/SKILL.md) selects the relevant files.
+
+~~~text
+$blueprint-schematic Build a flow-map plate of this clearing system as a PDF.
+$blueprint-schematic Route this brief to an archetype and fill the Context Sheet.
+$blueprint-schematic Build this plate as dark and white twins.
+$blueprint-schematic QA this plate's SVG and PDF and list what to fix.
+~~~
+
+For another assistant, give it access to the entire [skill directory](skills/blueprint-schematic) and ask it to start at `SKILL.md`. If the assistant accepts only pasted text, supply the entry point and the rule set.
+
+## Build a plate locally
+
+The scripts need only Python's standard library, headless Chrome or Edge for the PDF step, and poppler for the QA gate. Run from any directory, with output written outside the script folder.
+
+~~~sh
+python -I specimen.py out/                                  # worked reference plate, both themes
+python -I qa_plate.py svg out/specimen-dark.svg dark
+python -I qa_plate.py pdf  out/specimen-dark.pdf out/qa-dark
+~~~
+
+Both QA modes print `RESULT: PASS` or `RESULT: FAIL` and exit nonzero on failure.
+
 ## Repository contents
+
+### StyleGenome
 
 | File | Purpose |
 | --- | --- |
@@ -42,3 +81,14 @@ The command checks v1.0 schema conformance and exits nonzero for invalid files. 
 | [Extraction protocol](skills/stylegenome/references/extraction-v1.0.md) | How to build an evidence-linked fingerprint |
 | [Fingerprint schema](skills/stylegenome/references/fingerprint-schema-v1.0.json) | The StyleGenome v1.0 JSON contract |
 | [Compiler](skills/stylegenome/references/compiler-v1.0.md) | Templates for compilation, generation, and editorial review |
+| [Validator](skills/stylegenome/scripts/validate_fingerprint.py) | v1.0 schema conformance check |
+
+### Blueprint Schematic
+
+| File | Purpose |
+| --- | --- |
+| [SKILL.md](skills/blueprint-schematic/SKILL.md) | Task routing and instructions for assistants |
+| [Rule set v1.0](skills/blueprint-schematic/references/blueprint-rules-v1.0.md) | The complete style rule set: laws, intake, archetypes, canvas, themes, components, playbooks, QA |
+| [Plate kit](skills/blueprint-schematic/scripts/plate_kit.py) | Theme tokens, type system and all components; writes SVG/HTML and prints vector PDF |
+| [Specimen](skills/blueprint-schematic/scripts/specimen.py) | The worked reference plate in both themes |
+| [QA script](skills/blueprint-schematic/scripts/qa_plate.py) | Token, stroke, font, raster and page-size checks; three-zoom rasters |
