@@ -26,6 +26,9 @@ Invoke `$stylegenome` and name the task. The [skill entry point](skills/stylegen
 ~~~text
 $stylegenome Draft this note in Intellectual Rogue 2.3. Keep the humour restrained.
 $stylegenome Revise this draft for a recruiter. Preserve the facts and the call to action.
+$stylegenome Strengthen the claims and numbers in this market commentary.
+$stylegenome Give me a reverse outline and a claim-evidence map for this essay.
+$stylegenome Lint this draft for AI tells and revise what earns it.
 $stylegenome Extract a pilot fingerprint from these three transcripts.
 $stylegenome Compile this fingerprint JSON into generation and editor prompts.
 $stylegenome Check this fingerprint JSON against the v1.0 schema.
@@ -62,6 +65,17 @@ python skills/stylegenome/scripts/validate_fingerprint.py path/to/fingerprint.js
 ~~~
 
 The command checks v1.0 schema conformance and exits nonzero for invalid files. Evidence quality, semantic consistency and independent validation require separate review.
+
+## Lint a draft for AI tells
+
+The tell linter is advisory and needs only the standard library. Findings read against the tell register; a finding is a departure to consider, not an error.
+
+~~~sh
+python -I skills/stylegenome/scripts/tells_lint.py draft.md
+python -I skills/stylegenome/scripts/tells_lint.py --fail-on S01,S15,S20,S21,S23 draft.md   # HARD tells gate delivery
+~~~
+
+It prints a quantitative profile (sentence rhythm, punctuation and vocabulary densities) with the findings. Vocabulary lists live in a dated lexicon file and expire on a stated review date; structural rules are durable.
 
 # Blueprint Schematic
 
@@ -106,10 +120,15 @@ Both QA modes print `RESULT: PASS` or `RESULT: FAIL` and exit nonzero on failure
 | --- | --- |
 | [SKILL.md](skills/stylegenome/SKILL.md) | Task routing and instructions for assistants |
 | [Intellectual Rogue 2.3](skills/stylegenome/references/intellectual-rogue-2.3.md) | Writing mechanisms, intensity, and editing guidance |
+| [Claims and numbers v1.0](skills/stylegenome/references/claims-and-numbers-v1.0.md) | Calibrated verbs, placed qualifiers, numbers policy, citation verification |
+| [Document architecture v1.0](skills/stylegenome/references/document-architecture-v1.0.md) | Paragraph contract, reverse outline, claim-evidence map, adversarial review |
+| [Tell register v1.0](skills/stylegenome/references/tell-register-v1.0.md) | The AI-tell catalogue with strength tiers, scope conflicts and thresholds |
+| [Tell lexicon v1.0](skills/stylegenome/references/tell-lexicon-v1.0.json) | Dated word lists for the linter; expires by review date |
 | [Extraction protocol](skills/stylegenome/references/extraction-v1.0.md) | How to build an evidence-linked fingerprint |
 | [Fingerprint schema](skills/stylegenome/references/fingerprint-schema-v1.0.json) | The StyleGenome v1.0 JSON contract |
 | [Compiler](skills/stylegenome/references/compiler-v1.0.md) | Templates for compilation, generation, and editorial review |
 | [Validator](skills/stylegenome/scripts/validate_fingerprint.py) | v1.0 schema conformance check |
+| [Tell linter](skills/stylegenome/scripts/tells_lint.py) | Advisory AI-tell findings and a quantitative prose profile |
 
 ### Blueprint Schematic
 
